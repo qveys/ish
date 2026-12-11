@@ -574,6 +574,17 @@ bool (*remove_user_default)(const char *name);
 }
 
 - (BOOL)requestingDarkAppearance {
+    // An explicit color scheme wins, otherwise the terminal would get a dark
+    // palette (see -palette) while the keyboard, the status bar and the icons
+    // in the key bar stayed light, which makes them unreadable.
+    switch (self.colorScheme) {
+        case ColorSchemeAlwaysDark:
+            return YES;
+        case ColorSchemeAlwaysLight:
+            return NO;
+        case ColorSchemeMatchSystem:
+            break;
+    }
     return (self.class.systemThemeIsDark && !self.theme.appearance.darkOverride) || (!self.class.systemThemeIsDark && self.theme.appearance.lightOverride);
 }
 
