@@ -116,6 +116,10 @@
 		BB235537235D49B300139E00 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB235536235D49B300139E00 /* CoreLocation.framework */; };
 		BB28C79226896B1F00BDC834 /* AboutAppearanceViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A28E4E9219A8B670073D200 /* AboutAppearanceViewController.m */; };
 		BB28C79326896B1F00BDC834 /* AltIconViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB267FA523A48F1500ED7CAF /* AltIconViewController.m */; };
+		3EDF07063EFD08A1CABA9E22 /* MountsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 6124C6743AD6E7199CDF33F4 /* MountsTableViewController.m */; };
+		95068FD098DC6CE1FB7D5455 /* ISHCommandCapture.m in Sources */ = {isa = PBXBuildFile; fileRef = D9E290EF4210692322FE2E53 /* ISHCommandCapture.m */; };
+		7F30970A70CAD85AB34DCE84 /* ISHCommandRunner.m in Sources */ = {isa = PBXBuildFile; fileRef = 0797130BF454006D53BF5B3F /* ISHCommandRunner.m */; };
+		28EBCEFEB969DC0522867E0F /* RunISHCommandsIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7601B4CC8AEC4F1D06352FB /* RunISHCommandsIntent.swift */; };
 		BB28C79426896B1F00BDC834 /* AboutNavigationController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB1D9D92234A8FE100F364E8 /* AboutNavigationController.m */; };
 		BB28C79526896B1F00BDC834 /* TerminalViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB792B571F96D90D00FFB7A4 /* TerminalViewController.m */; };
 		BB28C79626896B1F00BDC834 /* ProgressReportViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BBAEE33B249BDADC0069EBB5 /* ProgressReportViewController.m */; };
@@ -746,6 +750,14 @@
 		BBFB557021586C4800DFE6DE /* UIViewController+Extras.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+Extras.m"; sourceTree = "<group>"; };
 		BBFB5577215876CD00DFE6DE /* AboutViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AboutViewController.h; sourceTree = "<group>"; };
 		BBFB5578215876CD00DFE6DE /* AboutViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AboutViewController.m; sourceTree = "<group>"; };
+		0C0683B22BDE04E5D69E8CDB /* MountsTableViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MountsTableViewController.h; sourceTree = "<group>"; };
+		6124C6743AD6E7199CDF33F4 /* MountsTableViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MountsTableViewController.m; sourceTree = "<group>"; };
+		BFAB562448300CF1817F50ED /* ISHCommandCapture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ISHCommandCapture.h; sourceTree = "<group>"; };
+		D9E290EF4210692322FE2E53 /* ISHCommandCapture.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISHCommandCapture.m; sourceTree = "<group>"; };
+		78E49FF3433F1807CEDC2737 /* ISHCommandRunner.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ISHCommandRunner.h; sourceTree = "<group>"; };
+		0797130BF454006D53BF5B3F /* ISHCommandRunner.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISHCommandRunner.m; sourceTree = "<group>"; };
+		A47EDF2F3BBAC944B0E9AD5F /* iSH-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "iSH-Bridging-Header.h"; sourceTree = "<group>"; };
+		B7601B4CC8AEC4F1D06352FB /* RunISHCommandsIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunISHCommandsIntent.swift; sourceTree = "<group>"; };
 		BBFB557A215878C600DFE6DE /* UIApplication+OpenURL.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIApplication+OpenURL.h"; sourceTree = "<group>"; };
 		BBFB557B215878C600DFE6DE /* UIApplication+OpenURL.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIApplication+OpenURL.m"; sourceTree = "<group>"; };
 		BBFB557E21587B6800DFE6DE /* ArrowBarButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ArrowBarButton.h; sourceTree = "<group>"; };
@@ -1066,6 +1078,8 @@
 				BBECF39C2691312500DEC937 /* LinuxInterop */,
 				BB4A53991FAA40FD00A72ACE /* terminal */,
 				BB235532235D472F00139E00 /* Devices */,
+				2C7C33F1246837B9E415698E /* Commands */,
+				B01DDBD3BCE83253125E4EA0 /* Intents */,
 				BBFB557321586C7600DFE6DE /* About */,
 				BB10E5C1248DB961009C7A74 /* Roots */,
 				BBFB557221586C6600DFE6DE /* Utilities */,
@@ -1290,6 +1304,26 @@
 			name = LinuxInterop;
 			sourceTree = "<group>";
 		};
+		2C7C33F1246837B9E415698E /* Commands */ = {
+			isa = PBXGroup;
+			children = (
+				BFAB562448300CF1817F50ED /* ISHCommandCapture.h */,
+				D9E290EF4210692322FE2E53 /* ISHCommandCapture.m */,
+				78E49FF3433F1807CEDC2737 /* ISHCommandRunner.h */,
+				0797130BF454006D53BF5B3F /* ISHCommandRunner.m */,
+				A47EDF2F3BBAC944B0E9AD5F /* iSH-Bridging-Header.h */,
+			);
+			name = Commands;
+			sourceTree = "<group>";
+		};
+		B01DDBD3BCE83253125E4EA0 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				B7601B4CC8AEC4F1D06352FB /* RunISHCommandsIntent.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		BBFB557221586C6600DFE6DE /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
@@ -1340,6 +1374,8 @@
 				BBA5D87C27536E7600B39D77 /* UpgradeRootViewController.h */,
 				BBA5D87D27536E7600B39D77 /* UpgradeRootViewController.m */,
 				8632A7BD219A59FB00F02325 /* UserPreferences.h */,
+				0C0683B22BDE04E5D69E8CDB /* MountsTableViewController.h */,
+				6124C6743AD6E7199CDF33F4 /* MountsTableViewController.m */,
 				8632A7BE219A59FB00F02325 /* UserPreferences.m */,
 			);
 			name = About;
@@ -2129,6 +2165,7 @@
 			files = (
 				BB28C7BB268975AE00BDC834 /* LocationDevice.m in Sources */,
 				BB28C7BA268975AA00BDC834 /* iOSFS.m in Sources */,
+				28EBCEFEB969DC0522867E0F /* RunISHCommandsIntent.swift in Sources */,
 				BB28C7BC268975B000BDC834 /* PasteboardDevice.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2212,6 +2249,9 @@
 				49FF844B2A06249F00850B7A /* ExceptionExfiltrator.m in Sources */,
 				497A08C12963401100B323CF /* AccessibilityFixes.m in Sources */,
 				BB28C7A626896B1F00BDC834 /* AboutViewController.m in Sources */,
+				3EDF07063EFD08A1CABA9E22 /* MountsTableViewController.m in Sources */,
+				95068FD098DC6CE1FB7D5455 /* ISHCommandCapture.m in Sources */,
+				7F30970A70CAD85AB34DCE84 /* ISHCommandRunner.m in Sources */,
 				BB28C7A726896B1F00BDC834 /* UIViewController+Extras.m in Sources */,
 				BB28C7A826896B1F00BDC834 /* NSObject+SaneKVO.m in Sources */,
 				496C7AB327CC734D005D7613 /* ThemesViewController.m in Sources */,
@@ -2369,24 +2409,28 @@
 		BB13F7CC200ACC31003D1C4D /* Debug-ApplePleaseFixFB19282108 */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
 		BB13F7CD200ACC31003D1C4D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};
 		BB13F7D2200ACCA2003D1C4D /* Debug-ApplePleaseFixFB19282108 */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
 		BB13F7D3200ACCA2003D1C4D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};
@@ -2394,6 +2438,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2401,6 +2446,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};
@@ -2408,6 +2454,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2415,6 +2462,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
@@ -2422,6 +2470,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};
@@ -2429,6 +2478,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
@@ -2437,6 +2487,7 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/UITests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2444,6 +2495,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).UITests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = be.app.ish.iSH.UITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -2456,6 +2508,7 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/UITests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2463,6 +2516,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).UITests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = be.app.ish.iSH.UITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_TARGET_NAME = iSH;
@@ -2472,12 +2526,14 @@
 		BB4A922524ED9402002F5A96 /* Debug-ApplePleaseFixFB19282108 */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
 		BB4A922624ED9402002F5A96 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};
@@ -2486,6 +2542,7 @@
 			baseConfigurationReference = BB0B85A42586F1CB00208600 /* ProjectDebug.xcconfig */;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 813;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2494,6 +2551,7 @@
 			baseConfigurationReference = BB0B85A52586F1E100208600 /* ProjectRelease.xcconfig */;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 813;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 			};
 			name = Release;
 		};
@@ -2501,6 +2559,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
+				SWIFT_OBJC_BRIDGING_HEADER = "app/iSH-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2508,6 +2571,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
+				SWIFT_OBJC_BRIDGING_HEADER = "app/iSH-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -2516,6 +2584,7 @@
 			baseConfigurationReference = BB28C7532689522C00BDC834 /* ProjectDebugLinux.xcconfig */;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 813;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 			};
 			name = DebugLinux;
 		};
@@ -2523,6 +2592,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
+				SWIFT_OBJC_BRIDGING_HEADER = "app/iSH-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = DebugLinux;
 		};
@@ -2530,6 +2604,8 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
 			};
 			name = DebugLinux;
 		};
@@ -2537,6 +2613,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBEF192C26806546001225BD /* AppLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
@@ -2545,7 +2622,9 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = app/FileProvider/iSHFileProvider.entitlements;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/FileProvider/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).FileProvider";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2557,6 +2636,7 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/UITests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2564,6 +2644,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).UITests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = be.app.ish.iSH.UITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -2574,12 +2655,14 @@
 		BB7F620B2688EAB5003C0220 /* DebugLinux */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
 		BB7F620C2688EAB5003C0220 /* DebugLinux */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
@@ -2587,6 +2670,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
@@ -2594,12 +2678,14 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
 		BB7F620F2688EAB5003C0220 /* DebugLinux */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = DebugLinux;
 		};
@@ -2622,7 +2708,9 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = app/FileProvider/iSHFileProvider.entitlements;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/FileProvider/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).FileProvider";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2634,7 +2722,9 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = app/FileProvider/iSHFileProvider.entitlements;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/FileProvider/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).FileProvider";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2733,6 +2823,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBEF192C26806546001225BD /* AppLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2740,6 +2831,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBEF192C26806546001225BD /* AppLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};
@@ -2747,6 +2839,8 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2754,6 +2848,8 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
 			};
 			name = Release;
 		};
@@ -2762,6 +2858,7 @@
 			baseConfigurationReference = BB28C7522689522700BDC834 /* ProjectReleaseLinux.xcconfig */;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 813;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 			};
 			name = ReleaseLinux;
 		};
@@ -2769,6 +2866,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
+				SWIFT_OBJC_BRIDGING_HEADER = "app/iSH-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = ReleaseLinux;
 		};
@@ -2776,6 +2878,8 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BB0B86CD2586FD8800208600 /* App.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
+				PRODUCT_BUNDLE_IDENTIFIER = be.app.ish.iSH;
 			};
 			name = ReleaseLinux;
 		};
@@ -2783,6 +2887,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBEF192C26806546001225BD /* AppLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
@@ -2791,7 +2896,9 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = app/FileProvider/iSHFileProvider.entitlements;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/FileProvider/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).FileProvider";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2803,6 +2910,7 @@
 			baseConfigurationReference = BB0B86D52587009D00208600 /* iOS.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
+				DEVELOPMENT_TEAM = 7B53F9RT2R;
 				INFOPLIST_FILE = app/UITests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2810,6 +2918,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).UITests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = be.app.ish.iSH.UITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_TARGET_NAME = iSH;
@@ -2819,12 +2928,14 @@
 		BBEF19B126806D1F001225BD /* ReleaseLinux */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
 		BBEF19B226806D1F001225BD /* ReleaseLinux */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
@@ -2832,6 +2943,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
@@ -2839,12 +2951,14 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
 		BBEF19B526806D1F001225BD /* ReleaseLinux */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = ReleaseLinux;
 		};
@@ -2866,6 +2980,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = "Debug-ApplePleaseFixFB19282108";
 		};
@@ -2873,6 +2988,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBFB2CDA259028DC00545EAB /* StaticLib.xcconfig */;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 			};
 			name = Release;
 		};

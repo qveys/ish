@@ -12,6 +12,7 @@
 #include "iOSFS.h"
 #include "kernel/fs.h"
 #include "kernel/errno.h"
+#include "kernel/task.h"
 #include "fs/path.h"
 #include "fs/real.h"
 
@@ -98,25 +99,43 @@ static NSURL *url_for_mount(struct mount *mount) {
 }
 
 static NSString *const kMountBookmarks = @"iOS Mount Bookmarks";
+static NSString *const kMountOptions = @"iOS Mount Options";
 #define BOOKMARK_PATH_ENCODING NSISOLatin1StringEncoding
 // To avoid locking issues, only access from the main thread
 static NSMutableDictionary<NSString *, NSData *> *ios_mount_bookmarks;
+static NSMutableDictionary<NSString *, NSDictionary *> *ios_mount_options;
 static bool mount_from_bookmarks = false; // This is a hack because I am bad at parameter passing
+// Set while unmounting as part of a remount, so that iosfs_umount doesn't throw
+// the bookmark away.
+static bool umount_keeps_bookmark = false;
+static bool mount_is_unsafe(NSString *point) {
+    return [ios_mount_options[point][@"unsafe"] boolValue];
+}
+static const char *mount_info(NSString *point) {
+    return mount_is_unsafe(point) ? "unsafe" : "";
+}
 static void sync_bookmarks(void) {
     [NSUserDefaults.standardUserDefaults setObject:ios_mount_bookmarks forKey:kMountBookmarks];
+    [NSUserDefaults.standardUserDefaults setObject:ios_mount_options forKey:kMountOptions];
 }
 void iosfs_init(void) {
     ios_mount_bookmarks = [NSUserDefaults.standardUserDefaults dictionaryForKey:kMountBookmarks].mutableCopy;
     if (ios_mount_bookmarks == nil)
         ios_mount_bookmarks = [NSMutableDictionary new];
+    ios_mount_options = [NSUserDefaults.standardUserDefaults dictionaryForKey:kMountOptions].mutableCopy;
+    if (ios_mount_options == nil)
+        ios_mount_options = [NSMutableDictionary new];
 
     mount_from_bookmarks = true;
     for (NSString *path in ios_mount_bookmarks.allKeys) {
         const char *point = [path cStringUsingEncoding:BOOKMARK_PATH_ENCODING];
-        int err = do_mount(&iosfs, point, point, "", 0);
+        // The bookmark only remembers the folder, so the access mode has to be
+        // passed again here.
+        int err = do_mount(&iosfs, point, point, mount_info(path), 0);
         if (err < 0) {
             NSLog(@"restoring bookmark %@ failed with error %d", path, err);
             [ios_mount_bookmarks removeObjectForKey:path];
+            [ios_mount_options removeObjectForKey:path];
         }
     }
     mount_from_bookmarks = false;
@@ -125,7 +144,116 @@ void iosfs_init(void) {
 
 void iosfs_clear_all_bookmarks(void) {
     [ios_mount_bookmarks removeAllObjects];
+    [ios_mount_options removeAllObjects];
     sync_bookmarks();
+}
+
+NSArray<NSDictionary<NSString *, id> *> *iosfs_mount_list(void) {
+    NSMutableArray<NSDictionary<NSString *, id> *> *list = [NSMutableArray array];
+    for (NSString *point in ios_mount_bookmarks.allKeys) {
+        NSURL *url = [NSURL URLByResolvingBookmarkData:ios_mount_bookmarks[point]
+                                               options:0
+                                         relativeToURL:nil
+                                   bookmarkDataIsStale:NULL
+                                                 error:nil];
+        [list addObject:@{
+            @"point": point,
+            @"url": url.path ?: @"",
+            @"unsafe": @(mount_is_unsafe(point)),
+        }];
+    }
+    [list sortUsingComparator:^NSComparisonResult(NSDictionary<NSString *, id> *left, NSDictionary<NSString *, id> *right) {
+        return [left[@"point"] compare:right[@"point"]];
+    }];
+    return list;
+}
+
+// Mounts from a bookmark that is already stored, which is exactly what booting
+// does. This is why adding a mount stores the bookmark first.
+static int mount_stored_bookmark(NSString *point) {
+    mount_from_bookmarks = true;
+    int err = do_mount(&iosfs, point.UTF8String, point.UTF8String, mount_info(point), 0);
+    mount_from_bookmarks = false;
+    return err;
+}
+
+// The kernel wants a current task to resolve paths, and the mount point has to
+// exist as a directory for the mount to be reachable.
+static void create_mount_point(NSString *point) {
+    lock(&pids_lock);
+    struct task *init = pid_get_task(1);
+    unlock(&pids_lock);
+    if (init == NULL)
+        return;
+    struct task *old_current = current;
+    current = init;
+    // Works for nested paths too, and an existing directory just fails with
+    // EEXIST, which is fine.
+    NSMutableString *path = [NSMutableString string];
+    for (NSString *component in [point componentsSeparatedByString:@"/"]) {
+        if (component.length == 0)
+            continue;
+        [path appendFormat:@"/%@", component];
+        generic_mkdirat(AT_PWD, path.UTF8String, 0755);
+    }
+    current = old_current;
+}
+
+int iosfs_add_mount(NSURL *url, NSString *point, BOOL unsafe) {
+    if (point.length == 0 || ![point hasPrefix:@"/"] || [point isEqualToString:@"/"])
+        return _EINVAL;
+    if (ios_mount_bookmarks[point] != nil)
+        return _EEXIST;
+    if (![url startAccessingSecurityScopedResource])
+        return _EPERM;
+    NSData *bookmark = [url bookmarkDataWithOptions:0 includingResourceValuesForKeys:nil relativeToURL:nil error:nil];
+    if (bookmark == nil) {
+        [url stopAccessingSecurityScopedResource];
+        return _EINVAL;
+    }
+
+    create_mount_point(point);
+    ios_mount_bookmarks[point] = bookmark;
+    if (unsafe)
+        ios_mount_options[point] = @{@"unsafe": @YES};
+    int err = mount_stored_bookmark(point);
+    if (err < 0) {
+        [ios_mount_bookmarks removeObjectForKey:point];
+        [ios_mount_options removeObjectForKey:point];
+    }
+    sync_bookmarks();
+    [url stopAccessingSecurityScopedResource];
+    return err;
+}
+
+int iosfs_set_mount_unsafe(NSString *point, BOOL unsafe) {
+    if (ios_mount_bookmarks[point] == nil)
+        return _EINVAL;
+    umount_keeps_bookmark = true;
+    int err = do_umount(point.UTF8String);
+    umount_keeps_bookmark = false;
+    // _EINVAL just means it wasn't mounted, remount it anyway.
+    if (err < 0 && err != _EINVAL)
+        return err;
+    if (unsafe)
+        ios_mount_options[point] = @{@"unsafe": @YES};
+    else
+        [ios_mount_options removeObjectForKey:point];
+    err = mount_stored_bookmark(point);
+    sync_bookmarks();
+    return err;
+}
+
+int iosfs_remove_mount(NSString *point) {
+    int err = do_umount(point.UTF8String);
+    if (err == _EBUSY)
+        return err;
+    // Forget it even when it wasn't mounted: a mount whose folder disappeared
+    // has to be removable from the list.
+    [ios_mount_bookmarks removeObjectForKey:point];
+    [ios_mount_options removeObjectForKey:point];
+    sync_bookmarks();
+    return err == _EINVAL ? 0 : err;
 }
 
 static int iosfs_mount(struct mount *mount) {
@@ -176,10 +304,13 @@ static int iosfs_mount(struct mount *mount) {
 
 static int iosfs_umount(struct mount *mount) {
     NSString *path = [NSString stringWithCString:mount->point encoding:BOOKMARK_PATH_ENCODING];
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [ios_mount_bookmarks removeObjectForKey:path];
-        sync_bookmarks();
-    });
+    if (!umount_keeps_bookmark) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [ios_mount_bookmarks removeObjectForKey:path];
+            [ios_mount_options removeObjectForKey:path];
+            sync_bookmarks();
+        });
+    }
     NSURL *url = url_for_mount(mount);
     [url stopAccessingSecurityScopedResource];
     CFBridgingRelease(mount->data);

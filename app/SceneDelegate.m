@@ -13,6 +13,7 @@ TerminalViewController *currentTerminalViewController = NULL;
 @interface SceneDelegate ()
 
 @property NSString *terminalUUID;
+@property BOOL deferredSessionStart;
 
 @end
 
@@ -31,13 +32,29 @@ static NSString *const TerminalUUID = @"TerminalUUID";
 
     TerminalViewController *vc = (TerminalViewController *) self.window.rootViewController;
     vc.sceneSession = session;
-    if (session.stateRestorationActivity == nil) {
-        [vc startNewSession];
-    } else {
+    if (session.stateRestorationActivity != nil) {
         self.terminalUUID = session.stateRestorationActivity.userInfo[TerminalUUID];
-        [vc reconnectSessionFromTerminalUUID:
-         [[NSUUID alloc] initWithUUIDString:self.terminalUUID]];
     }
+    // A scene can be connected while the app is in the background, for instance
+    // when the system launches us to run a Shortcuts action. Don't start a
+    // session, and a web view with it, until the scene is really shown.
+    if (UIApplication.sharedApplication.applicationState == UIApplicationStateBackground) {
+        self.deferredSessionStart = YES;
+        return;
+    }
+    [self startSessionIfNeededOnViewController:vc];
+}
+
+- (void)startSessionIfNeededOnViewController:(TerminalViewController *)vc {
+    if (self.terminalUUID != nil) {
+        NSUUID *uuid = [[NSUUID alloc] initWithUUIDString:self.terminalUUID];
+        self.terminalUUID = nil;
+        if (uuid != nil) {
+            [vc reconnectSessionFromTerminalUUID:uuid];
+            return;
+        }
+    }
+    [vc startNewSession];
 }
 
 - (NSUserActivity *)stateRestorationActivityForScene:(UIScene *)scene {
@@ -55,6 +72,10 @@ static NSString *const TerminalUUID = @"TerminalUUID";
 - (void)sceneDidBecomeActive:(UIScene *)scene {
     TerminalViewController *terminalViewController = (TerminalViewController *) self.window.rootViewController;;
     currentTerminalViewController = terminalViewController;
+    if (self.deferredSessionStart) {
+        self.deferredSessionStart = NO;
+        [self startSessionIfNeededOnViewController:terminalViewController];
+    }
 }
 
 - (void)sceneWillResignActive:(UIScene *)scene {
